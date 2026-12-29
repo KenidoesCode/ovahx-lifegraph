@@ -7,6 +7,7 @@ const python = path.join(root, ".venv/bin/python");
 
 export default defineConfig({
   testDir: __dirname,
+  testMatch: process.env.CAPTURE ? "capture.shots.ts" : "*.spec.ts",
   workers: 1,
   timeout: 180_000,
   expect: { timeout: 20_000 },

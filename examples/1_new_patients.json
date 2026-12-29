@@ -1,0 +1,294 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "demo-1",
+    "name": [
+     {
+      "family": "Bellare",
+      "given": [
+       "Raghav"
+      ]
+     }
+    ],
+    "birthDate": "1956-04-12",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "9111100001"
+     }
+    ],
+    "identifier": [
+     {
+      "system": "urn:synthetic:mrn",
+      "value": "MRN-900001"
+     }
+    ],
+    "address": [
+     {
+      "text": "1 Demo Road, Ashokpur"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c-demo-1-T2DM",
+    "subject": {
+     "reference": "Patient/demo-1"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "44054006",
+       "display": "Type 2 diabetes mellitus"
+      }
+     ],
+     "text": "Type 2 diabetes mellitus"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "m-demo-1",
+    "subject": {
+     "reference": "Patient/demo-1"
+    },
+    "status": "active",
+    "intent": "order",
+    "authoredOn": "2025-01-10",
+    "medicationCodeableConcept": {
+     "text": "Metformin"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-demo-1-0",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/demo-1"
+    },
+    "code": {
+     "text": "Serum Creatinine"
+    },
+    "valueQuantity": {
+     "value": 1.0,
+     "unit": "mg/dL"
+    },
+    "effectiveDateTime": "2025-01-10"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-demo-1-1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/demo-1"
+    },
+    "code": {
+     "text": "Serum Creatinine"
+    },
+    "valueQuantity": {
+     "value": 1.48,
+     "unit": "mg/dL"
+    },
+    "effectiveDateTime": "2025-09-22"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "demo-2",
+    "name": [
+     {
+      "family": "Borkar",
+      "given": [
+       "Sunita"
+      ]
+     }
+    ],
+    "birthDate": "1951-11-03",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "9111100002"
+     }
+    ],
+    "identifier": [
+     {
+      "system": "urn:synthetic:mrn",
+      "value": "MRN-900002"
+     }
+    ],
+    "address": [
+     {
+      "text": "2 Demo Road, Ashokpur"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c-demo-2-T2DM",
+    "subject": {
+     "reference": "Patient/demo-2"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "44054006",
+       "display": "Type 2 diabetes mellitus"
+      }
+     ],
+     "text": "Type 2 diabetes mellitus"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "m-demo-2",
+    "subject": {
+     "reference": "Patient/demo-2"
+    },
+    "status": "active",
+    "intent": "order",
+    "authoredOn": "2025-01-10",
+    "medicationCodeableConcept": {
+     "text": "Glimepiride"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-demo-2-0",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/demo-2"
+    },
+    "code": {
+     "text": "Serum Creatinine"
+    },
+    "valueQuantity": {
+     "value": 1.1,
+     "unit": "mg/dL"
+    },
+    "effectiveDateTime": "2025-02-01"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-demo-2-1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/demo-2"
+    },
+    "code": {
+     "text": "Serum Creatinine"
+    },
+    "valueQuantity": {
+     "value": 1.12,
+     "unit": "mg/dL"
+    },
+    "effectiveDateTime": "2025-08-15"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "demo-3",
+    "name": [
+     {
+      "family": "Qureshi",
+      "given": [
+       "Imran"
+      ]
+     }
+    ],
+    "birthDate": "1968-06-21",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "9111100003"
+     }
+    ],
+    "identifier": [
+     {
+      "system": "urn:synthetic:mrn",
+      "value": "MRN-900003"
+     }
+    ],
+    "address": [
+     {
+      "text": "3 Demo Road, Ashokpur"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c-demo-3-HTN",
+    "subject": {
+     "reference": "Patient/demo-3"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "38341003",
+       "display": "Hypertensive disorder"
+      }
+     ],
+     "text": "Hypertensive disorder"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "m-demo-3",
+    "subject": {
+     "reference": "Patient/demo-3"
+    },
+    "status": "active",
+    "intent": "order",
+    "authoredOn": "2025-01-10",
+    "medicationCodeableConcept": {
+     "text": "Amlodipine"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-demo-3-0",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/demo-3"
+    },
+    "code": {
+     "text": "Serum Creatinine"
+    },
+    "valueQuantity": {
+     "value": 0.9,
+     "unit": "mg/dL"
+    },
+    "effectiveDateTime": "2025-03-05"
+   }
+  }
+ ]
+}

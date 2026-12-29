@@ -1,0 +1,7 @@
+*
+!backend
+!frontend
+!data/reference
+**/__pycache__
+**/node_modules
+frontend/dist

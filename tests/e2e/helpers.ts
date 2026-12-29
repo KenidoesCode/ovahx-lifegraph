@@ -2,7 +2,7 @@ import { expect, type BrowserContext, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-export const SHOTS = path.resolve(__dirname, "../../screenshots");
+export const SHOTS = path.join(__dirname, ".tmp", "shots"); // test evidence only, not committed
 export const DATA = path.join(__dirname, ".tmp", "data");
 export const truth = (name: string) => JSON.parse(fs.readFileSync(path.join(DATA, "ground_truth", name), "utf8"));
 
@@ -42,4 +42,4 @@ export async function clickElement(page: Page, id: string) {
   await page.mouse.click(box.x + at.x, box.y + at.y);
 }
 
-export const nodeCount = (page: Page) => page.evaluate(() => (window as any).lifegraphCy.nodes().length as number);
+export const nodeCount = (page: Page) => page.evaluate(() => ((window as any).lifegraphCy?.nodes().length ?? 0) as number);

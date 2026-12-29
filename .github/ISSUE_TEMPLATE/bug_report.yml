@@ -1,0 +1,15 @@
+name: Bug report
+description: Something behaves differently from what the docs or the screen say
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never paste real patient data.** Reproduce with synthetic data only."
+  - type: textarea
+    attributes: {label: What happened, description: Include what you expected instead.}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Steps to reproduce}
+    validations: {required: true}
+  - type: input
+    attributes: {label: "Where (hosted demo, or OS / Python / Node versions)"}

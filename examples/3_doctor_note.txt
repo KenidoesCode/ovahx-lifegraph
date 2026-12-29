@@ -1,0 +1,12 @@
+=== CLINICAL NOTE EXAMPLE-0001 ===
+Patient: Meenal Tandel
+DOB: 05/03/1968
+Phone: 9111100003
+Record No: MRN-900003
+Address: 3 Demo Road, Ashokpur
+Visit date: 2025-09-15
+
+Meenal Tandel came in for a routine review. Call back on 9111100003 if readings change.
+
+Assessment: Hypertension.
+Current medications: Telmisartan.

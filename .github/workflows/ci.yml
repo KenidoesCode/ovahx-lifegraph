@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13"]
+        include:
+          - os: macos-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make setup REFERENCE_FLAGS=--offline
+      - if: runner.os == 'Linux'
+        run: cd tests/e2e && npx playwright install-deps chromium
+      - run: make test
+  offline:
+    name: browser tests with no network
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make setup REFERENCE_FLAGS=--offline
+      - run: cd tests/e2e && npx playwright install-deps chromium
+      - run: sudo env "PATH=$PATH" "HOME=$HOME" make test-offline
+  container:
+    name: hosted demo image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t lifegraph .
+      - run: |
+          docker run -d -p 8099:80 lifegraph
+          for i in $(seq 60); do curl -sf localhost:8099/api/health && exit 0; sleep 1; done
+          exit 1
