@@ -1,0 +1,11 @@
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+.pytest_cache/
+data/generated/
+data/samples/
+data/ground_truth/
+data/runtime/
+tests/e2e/test-results/
+tests/e2e/.tmp/

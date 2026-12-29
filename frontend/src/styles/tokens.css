@@ -1,0 +1,10 @@
+:root {
+  --bg-primary: #08090B; --bg-secondary: #101216; --bg-panel: #15181D; --bg-elevated: #1B1F25;
+  --text-primary: #F3F4F6; --text-secondary: #A5AAB2; --text-muted: #8A909A;
+  --border-primary: #282D35; --border-subtle: #20242B; --border-strong: #5C636E;
+  --surface-hover: #20252D; --surface-active: #292F38;
+  --success: #C7D0C9; --warning: #D0C9B9; --error: #D2BEBE;
+  --font: "Inter Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --r: 4px;
+}
